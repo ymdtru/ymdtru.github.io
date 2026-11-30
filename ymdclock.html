@@ -6,7 +6,7 @@
 <title>時計</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@700;900&display=swap&text=0123456789%3A%2F()%E6%97%A5%E6%9C%88%E7%81%AB%E6%B0%B4%E6%9C%A8%E9%87%91%E5%9C%9F" rel="stylesheet">
 <style>
   html, body {
     height: 100%;
@@ -27,6 +27,12 @@
     font-variant-numeric: tabular-nums;
     letter-spacing: 0.04em;
   }
+  #time span {
+    display: inline-block;
+    text-align: center;
+  }
+  #time .d { width: 0.62em; }
+  #time .c { width: 0.3em; }
   #date {
     font-size: 4vw;
     margin-top: 0.3em;
@@ -45,10 +51,12 @@
 
   function update() {
     const d = new Date();
-    document.getElementById("time").textContent =
-      pad(d.getHours()) + ":" + pad(d.getMinutes()) + ":" + pad(d.getSeconds());
+    const t = pad(d.getHours()) + ":" + pad(d.getMinutes()) + ":" + pad(d.getSeconds());
+    document.getElementById("time").innerHTML = t.split("").map(ch =>
+      '<span class="' + (ch === ":" ? "c" : "d") + '">' + ch + '</span>'
+    ).join("");
     document.getElementById("date").textContent =
-      d.getFullYear() + "/" + (d.getMonth() + 1) + "/" + d.getDate() +
+      d.getFullYear() + "/" + pad(d.getMonth() + 1) + "/" + pad(d.getDate()) +
       "(" + days[d.getDay()] + ")";
   }
 
