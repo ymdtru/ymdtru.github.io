@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>時計</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  html, body {
+    height: 100%;
+    margin: 0;
+  }
+  body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #111;
+    color: #fff;
+    font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+  }
+  #time {
+    font-size: 12vw;
+    font-weight: 900;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.04em;
+  }
+  #date {
+    font-size: 4vw;
+    margin-top: 0.3em;
+    font-weight: 700;
+    color: #bbb;
+  }
+</style>
+</head>
+<body>
+  <div id="time">--:--:--</div>
+  <div id="date">----/--/--(-)</div>
+
+<script>
+  const days = ["日", "月", "火", "水", "木", "金", "土"];
+  const pad = n => String(n).padStart(2, "0");
+
+  function update() {
+    const d = new Date();
+    document.getElementById("time").textContent =
+      pad(d.getHours()) + ":" + pad(d.getMinutes()) + ":" + pad(d.getSeconds());
+    document.getElementById("date").textContent =
+      d.getFullYear() + "/" + (d.getMonth() + 1) + "/" + d.getDate() +
+      "(" + days[d.getDay()] + ")";
+  }
+
+  // 毎回、次の「ちょうど0ミリ秒」に合わせて更新（ズレ防止）
+  function tick() {
+    update();
+    setTimeout(tick, 1000 - (Date.now() % 1000) + 5);
+  }
+  tick();
+</script>
+</body>
+</html>
