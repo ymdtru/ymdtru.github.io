@@ -60,10 +60,15 @@
       "(" + days[d.getDay()] + ")";
   }
 
-  // 毎回、次の「ちょうど0ミリ秒」に合わせて更新（ズレ防止）
+  // 画面の描画ごとに時刻を確認し、秒が変わったら書き換える
+  let lastSec = 0;
   function tick() {
-    update();
-    setTimeout(tick, 1000 - (Date.now() % 1000) + 5);
+    const sec = Math.floor(Date.now() / 1000);
+    if (sec !== lastSec) {
+      lastSec = sec;
+      update();
+    }
+    requestAnimationFrame(tick);
   }
   tick();
 </script>
